@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blur effect-1"></div>
+    <div class="bg-blur effect-2"></div>
+    <div class="bg-blur effect-3"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="lightning">⚡</span> Grammar<span class="highlight">Boost</span>
+            </div>
+            <nav class="tabs">
+                <button id="tab-challenge" class="tab active" onclick="switchTab('challenge')">Thử Thách</button>
+                <button id="tab-evaluation" class="tab" onclick="switchTab('evaluation')">Đánh Giá</button>
+            </nav>
+        </header>
+
+        <main id="challenge-view" class="view active">
+            <div id="challenge-container">
+                <div class="welcome-screen fade-in">
+                    <div class="icon-pulse">🎮</div>
+                    <h2>Sẵn sàng cho thử thách?</h2>
+                    <p>Hoàn thành bộ 5 câu hỏi ngữ pháp. Hệ thống học tập thông minh sẽ tăng tỷ lệ xuất hiện các câu bạn làm sai, giúp bạn học từ lỗi sai và ghi nhớ lâu hơn!</p>
+                    <button class="btn-primary start-btn" onclick="startChallenge()">Bắt đầu ngay 🚀</button>
+                </div>
+            </div>
+        </main>
+
+        <main id="evaluation-view" class="view">
+            <div class="evaluation-header fade-in">
+                <h2>Phân tích & Đánh giá <span class="highlight">✨</span></h2>
+                <p>Theo dõi quá trình học tập và khắc phục điểm yếu của bạn qua từng bài tập.</p>
+            </div>
+            <div class="stats-cards fade-in">
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <h3>Đã làm</h3>
+                    <div class="stat-value" id="stat-total">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <h3>Câu đúng</h3>
+                    <div class="stat-value text-correct" id="stat-correct">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <h3>Tỷ lệ</h3>
+                    <div class="stat-value text-highlight" id="stat-accuracy">0%</div>
+                </div>
+            </div>
+            
+            <div id="recent-results" class="section-container fade-in" style="display: none; animation-delay: 0.1s">
+                <div class="section-title">
+                    <h3><span class="icon">🔍</span> Tổng kết vòng vừa rồi</h3>
+                    <span id="round-score" class="badge"></span>
+                </div>
+                <div id="recent-results-list" class="results-list"></div>
+            </div>
+
+            <div class="section-container fade-in" style="animation-delay: 0.2s">
+                <div class="section-title">
+                    <h3><span class="icon">⚠️</span> Danh sách cần cải thiện (Sai nhiều lần)</h3>
+                </div>
+                <p class="subtitle">Những câu này sẽ tiếp tục xuất hiện trong thử thách cho đến khi bạn thuần thục.</p>
+                <div id="weak-points-list" class="results-list">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
